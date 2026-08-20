@@ -16,6 +16,8 @@ pkg_search_module(PAM REQUIRED IMPORTED_TARGET pam)
 
 find_program(XSLTPROC_EXE NAMES xsltproc REQUIRED)
 
+set(DOCBOOK_MANPAGE_STYLESHEET "http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl" CACHE STRING "Path or URL to the manpages docbook stylesheet")
+
 set(CMAKE_C_STANDARD 99)
 set(CMAKE_C_STANDARD_REQUIRED ON)
 set(CMAKE_C_EXTENSIONS OFF)
@@ -48,7 +50,7 @@ add_custom_target(manpage ALL
 add_custom_command(
     OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/pam_alias.8
     WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-    COMMAND ${XSLTPROC_EXE} -o ${CMAKE_CURRENT_BINARY_DIR}/pam_alias.8 --path . --xinclude --nonet http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl pam_alias.8.xml
+    COMMAND ${XSLTPROC_EXE} -o ${CMAKE_CURRENT_BINARY_DIR}/pam_alias.8 --path . --xinclude --nonet ${DOCBOOK_MANPAGE_STYLESHEET} pam_alias.8.xml
     DEPENDS manpage
     MAIN_DEPENDENCY pam_alias.8.xml
 )
