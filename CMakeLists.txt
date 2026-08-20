@@ -52,3 +52,5 @@ add_custom_command(
     DEPENDS manpage
     MAIN_DEPENDENCY pam_alias.8.xml
 )
+
+install(FILES ${CMAKE_CURRENT_BINARY_DIR}/pam_alias.8 DESTINATION ${CMAKE_INSTALL_MANDIR}/man8)
